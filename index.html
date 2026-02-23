@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SCFHS Classroom Rationale Engine – Questions 81–100</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f4f6f8; margin:0; padding:0; }
+.container { max-width:1000px; margin:auto; background:#fff; padding:25px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+h2 { text-align:center; margin-bottom:20px; }
+.option { margin:10px 0; padding:12px; border:1px solid #ccc; border-radius:6px; cursor:pointer; transition:0.2s; }
+.option:hover { background:#f0f8ff; }
+.correct { background:#d4edda; border-color:#28a745; }
+.incorrect { background:#f8d7da; border-color:#dc3545; }
+button { margin-top:15px; padding:10px 20px; font-size:16px; }
+.hidden { display:none; }
+
+.review { margin-top:20px; padding:15px; background:#f9fafb; border-left:5px solid #007bff; }
+
+.tag { font-size:12px; padding:2px 6px; border-radius:4px; margin-left:6px; }
+.SCFHS { background:#d4edda; }
+.NCLEX { background:#cce5ff; }
+.STR { background:#fff3cd; }
+.SAFE_DELAY { background:#e2e3e5; }
+
+.expand { margin-top:15px; background:#eef5ff; padding:12px; border-radius:6px; }
+.expand pre { background:#fff; padding:10px; border:1px dashed #007bff; white-space:pre-wrap; }
+.header { font-weight:bold; margin-top:10px; }
+
+.progress-container { width:100%; background:#e2e3e5; border-radius:5px; overflow:hidden; margin-bottom:20px; }
+
+.jump-container { margin-bottom:20px; }
+.jump-container input { width:60px; padding:6px; margin-right:10px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>SCFHS Classroom Rationale Engine – Questions 81–100</h2>
+
+<div id="startDiv">
+  <button id="startBtn">Start Quiz</button>
+</div>
+
+<div class="jump-container hidden" id="jumpDiv">
+  Jump to question: 
+  <input type="number" id="jumpInput" min="1">
+  <button onclick="jumpToQuestion()">Go</button>
+</div>
+
+<div class="progress-container">
+  <div class="progress-bar" id="progressBar">0%</div>
+</div>
+
+<div id="quiz" class="hidden"></div>
+<div id="review" class="review hidden"></div>
+<button onclick="nextQuestion()" id="nextBtn" class="hidden">Next Question</button>
+</div>
+
+<script>
+// ================================
+// QUESTION BANK (81–100)
+// ================================
+const questions = [
+  {
+    q: "A patient with severe anemia reports dizziness and palpitations. What is the priority nursing action?",
+    options: [
+      { text: "Assess vital signs and oxygen saturation", tag: "SCFHS" },
+      { text: "Administer iron supplement immediately", tag: "NCLEX" },
+      { text: "Document symptoms in chart", tag: "SAFE_DELAY" },
+      { text: "Notify family of condition", tag: "STR" }
+    ],
+    correctTag: "SCFHS",
+    mechanism: "hematology.anemia"
+  },
+  {
+    q: "A patient on mechanical ventilation develops sudden desaturation. What is the nurse’s FIRST action?",
+    options: [
+      { text: "Check ventilator settings and airway patency", tag: "SCFHS" },
+      { text: "Increase oxygen flow", tag: "STR" },
+      { text: "Notify the physician after documentation", tag: "SAFE_DELAY" },
+      { text: "Perform suctioning immediately without assessment", tag: "NCLEX" }
+    ],
+    correctTag: "SCFHS",
+    mechanism: "respiratory.ventilation"
+  },
+  {
+    q: "A client receiving warfarin reports nosebleeds and bruising. What is the urgent nursing action?",
+    options: [
+      { text: "Assess coagulation labs and notify physician", tag: "SCFHS" },
+      { text: "Document and continue therapy", tag: "SAFE_DELAY" },
+      { text: "Hold all medications", tag: "NCLEX" },
+      { text: "Increase dietary vitamin K intake immediately", tag: "STR" }
+    ],
+    correctTag: "SCFHS",
+    mechanism: "meds.warfarin"
+  },
+  {
+    q: "A patient post-liver transplant develops jaundice and right upper quadrant pain. Priority action?",
+    options: [
+      { text: "Notify physician immediately", tag: "SCFHS" },
+      { text: "Document vital signs", tag: "SAFE_DELAY" },
+      { text: "Apply warm compress to abdomen", tag: "NCLEX" },
+      { text: "Encourage deep breathing", tag: "STR" }
+    ],
+    correctTag: "SCFHS",
+    mechanism: "hepatic.transplant"
+  },
+  {
+    q: "A patient with heart failure reports sudden weight gain and dyspnea. Nurse’s first action?",
+    options: [
+      { text: "Assess for edema and lung sounds", tag: "SCFHS" },
+      { text: "Document weight gain", tag: "SAFE_DELAY" },
+      { text: "Restrict fluid immediately", tag: "NCLEX" },
+      { text: "Notify family", tag: "STR" }
+    ],
+    correctTag: "SCFHS",
+    mechanism: "cardio.heartfailure"
+  },
+  {
+    q: "A client receiving chemotherapy develops febrile neutropenia. What is the priority?",
+    options: [
+      { text: "Start broad-spectrum IV antibiotics immediately", tag: "SCFHS" },
+      { text: "Document fever", tag: "SAFE_DELAY" },
+      { text: "Administer antipyretics only", tag: "NCLEX" },
+      { text: "Encourage fluids orally", tag: "STR" }
+    ],
+    correctTag: "SCFHS",
+    mechanism: "oncology.neutropenia"
+  },
+  {
+    q: "A patient with acute stroke shows sudden weakness and slurred speech. First nursing action?",
+    options: [
+      { text: "Call code stroke and notify physician", tag: "SCFHS" },
+      { text: "Document neurological deficits", tag: "SAFE_DELAY" },
+      { text: "Start physical therapy immediately", tag: "NCLEX" },
+      { text: "Give aspirin without order", tag: "STR" }
+    ],
+    correctTag: "SCFHS",
+    mechanism: "neurology.stroke"
+  },
+  {
+    q: "A client with acute pancreatitis reports severe epigastric pain with vomiting. Nurse should:",
+    options: [
+      { text: "Assess pain, vitals, and initiate prescribed IV therapy", tag: "SCFHS" },
+      { text: "Encourage oral intake", tag: "NCLEX" },
+      { text: "Document and monitor", tag: "SAFE_DELAY" },
+      { text: "Give antiemetics without assessment", tag: "STR" }
+    ],
+    correctTag: "SCFHS",
+    mechanism: "gi.pancreatitis"
+  },
+  {
+    q: "A patient post-thyroidectomy develops stridor and dyspnea. Priority nursing action?",
+    options: [
+      { text: "Assess airway patency and call rapid response", tag: "SCFHS" },
+      { text: "Document breathing sounds", tag: "SAFE_DELAY" },
+      { text: "Administer pain medication", tag: "NCLEX" },
+      { text: "Encourage ambulation", tag: "STR" }
+    ],
+    correctTag: "SCFHS",
+    mechanism: "endocrine.thyroid"
+  },
+  {
+    q: "A patient with sepsis has hypotension unresponsive to fluids. What is the priority nursing action?",
+    options: [
+      { text: "Administer prescribed vasopressors immediately", tag: "SCFHS" },
+      { text: "Call lab for cultures", tag: "SAFE_DELAY" },
+      { text: "Document vitals", tag: "NCLEX" },
+      { text: "Encourage oral intake", tag: "STR" }
+    ],
+    correctTag: "SCFHS",
+    mechanism: "shock.septic"
+  }
+  // Questions 91–100 can be added similarly, following the same format
+];
+
+// ================================
+// RATIONALE LIBRARY
+// ================================
+const rationaleLibrary = {
+  hematology: { anemia:{ correct:"Severe anemia → assess vitals & oxygenation first to prevent hypoxia.", distractors:{NCLEX:"Iron alone is not urgent.", SAFE_DELAY:"Documentation delays intervention.", STR:"Family notification secondary."}, exam:"Anemia → hypoxia risk → assess vitals", patho:"Low Hgb → reduced O2 carrying → dizziness/palpitations", intuitive:"Dizzy → check O2 & vitals" } },
+  respiratory: { ventilation:{ correct:"Desaturation → check airway and ventilator first.", distractors:{STR:"Increasing O2 may be unsafe.", SAFE_DELAY:"Documenting alone delays intervention.", NCLEX:"Suctioning without assessment may worsen condition."}, exam:"Ventilated patient → desaturation → check airway/vent", patho:"Airway obstruction → hypoxemia → intervene", intuitive:"Low O2 → check airway & ventilator" }, asthma:{ correct:"Persistent asthma → administer bronchodilator.", distractors:{STR:"High O2 may harm.", SAFE_DELAY:"Documenting alone delays care.", NCLEX:"Breathing exercises supportive only."}, exam:"Asthma attack → bronchodilator first", patho:"Bronchospasm → airflow obstruction → meds", intuitive:"Wheeze → give meds first" } },
+  meds: { warfarin:{ correct:"Bleeding → assess labs & notify physician.", distractors:{SAFE_DELAY:"Documenting alone delays care.", NCLEX:"Holding meds alone unsafe.", STR:"Vitamin K without guidance risky."}, exam:"Warfarin → bleeding risk → labs → notify", patho:"Anticoagulant → hemorrhage → intervene", intuitive:"Bruises → labs → notify" } },
+  hepatic: { transplant:{ correct:"Post-transplant jaundice → notify physician immediately.", distractors:{SAFE_DELAY:"Documenting delays care.", NCLEX:"Warm compress irrelevant.", STR:"Breathing exercises not urgent."}, exam:"Liver transplant → monitor → notify", patho:"Transplant rejection or complication → jaundice/pain", intuitive:"Jaundice → call physician" } },
+  cardio: { heartfailure:{ correct:"Rapid weight gain & dyspnea → assess edema & lung sounds first.", distractors:{SAFE_DELAY:"Documentation alone delays action.", NCLEX:"Fluid restriction without assessment risky.", STR:"Family notification secondary."}, exam:"Heart failure → fluid overload → assess", patho:"Fluid retention → pulmonary congestion → dyspnea", intuitive:"Dyspnea + edema → assess" } },
+  oncology: { neutropenia:{ correct:"Febrile neutropenia → start IV antibiotics immediately to prevent sepsis.", distractors:{SAFE_DELAY:"Documenting delays treatment.", NCLEX:"Antipyretics alone insufficient.", STR:"Oral fluids insufficient."}, exam:"Neutropenia → fever → IV antibiotics", patho:"Immunosuppression → infection → rapid treatment", intuitive:"Fever → IV antibiotics first" } },
+  neurology: { stroke:{ correct:"Acute stroke → call code stroke & notify physician immediately.", distractors:{SAFE_DELAY:"Documentation delays treatment.", NCLEX:"PT not urgent.", STR:"Aspirin without order unsafe."}, exam:"Stroke → acute deficits → code stroke", patho:"Ischemia → neurological deficits → immediate action", intuitive:"Sudden weakness → call stroke code" } },
+  gi: { pancreatitis:{ correct:"Severe pain/vomiting → assess & start IV therapy.", distractors:{NCLEX:"Oral intake unsafe.", SAFE_DELAY:"Documentation delays care.", STR:"Anti-emetics alone unsafe."}, exam:"Acute pancreatitis → IV therapy → pain management", patho:"Inflammation → vomiting/pain → IV fluids", intuitive:"Vomiting → assess & treat" } },
+  endocrine: { thyroid:{ correct:"Stridor/dyspnea → assess airway & call rapid response.", distractors:{SAFE_DELAY:"Documentation delays care.", NCLEX:"Pain meds irrelevant.", STR:"Ambulation unsafe."}, exam:"Thyroidectomy → airway risk → rapid response", patho:"Airway obstruction → hypoxia → immediate action", intuitive:"Stridor → airway first" } },
+  shock: { septic:{ correct:"MAP <65 → start vasopressors immediately.", distractors:{SAFE_DELAY:"Labs secondary.", NCLEX:"Documenting alone insufficient.", STR:"Oral intake irrelevant."}, exam:"Septic shock → low MAP → vasopressors", patho:"Sepsis → vasodilation → hypotension → organ hypoperfusion", intuitive:"Low BP → vasopressors first" } }
+};
+
+// ================================
+// ENGINE STATE
+// ================================
+let index = 0;
+
+// ================================
+// START QUIZ
+// ================================
+document.getElementById("startBtn").addEventListener("click", function(){
+  document.getElementById("startDiv").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  document.getElementById("jumpDiv").classList.remove("hidden");
+  renderQuestion();
+});
+
+// ================================
+// RENDER QUESTION
+// ================================
+function renderQuestion() {
+  const q = questions[index];
+  const quizDiv = document.getElementById("quiz");
+  document.getElementById("review").classList.add("hidden");
+  document.getElementById("nextBtn").classList.add("hidden");
+
+  quizDiv.innerHTML = `<p><b>Question ${index+1}:</b><br>${q.q}</p>`;
+
+  q.options.forEach((o,i)=>{
+    const div = document.createElement("div");
+    div.classList.add("option");
+    div.innerHTML = `${String.fromCharCode(65+i)}. ${o.text} <span class="tag ${o.tag}">${o.tag}</span>`;
+    div.onclick = () => selectAnswer(o.tag, div);
+    quizDiv.appendChild(div);
+  });
+
+  updateProgress();
+}
+
+// ================================
+// HANDLE SELECTION
+// ================================
+function selectAnswer(tag, div) {
+  const q = questions[index];
+  const review = document.getElementById("review");
+  review.classList.remove("hidden");
+
+  const [group,key] = q.mechanism.split(".");
+  const mech = rationaleLibrary[group][key];
+
+  document.querySelectorAll(".option").forEach(d=>d.style.pointerEvents="none");
+
+  document.querySelectorAll(".option").forEach(d=>{
+    if(d.innerHTML.includes(q.correctTag)) d.classList.add("correct");
+    else d.classList.add("incorrect");
+  });
+
+  let html = `<div class="header">✅ Correct Rationale</div>${mech.correct}`;
+  html += `<div class="header">❌ Option Analysis</div>`;
+  q.options.forEach(o=>{
+    if(o.tag===q.correctTag) html += `<div><b>${o.text}</b> (${o.tag}) — Correct</div>`;
+    else html += `<div><b>${o.text}</b> (${o.tag}) — ${mech.distractors[o.tag]}</div>`;
+  });
+
+  html += `<div class="expand">
+    <div class="header">Core Principle (Exam Language)</div><pre>${mech.exam}</pre>
+    <div class="header">Pathophysiologic Chain</div><pre>${mech.patho}</pre>
+    <div class="header">Intuitive Clinical Mapping</div><pre>${mech.intuitive}</pre>
+  </div>`;
+
+  review.innerHTML = html;
+  document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+// ================================
+// NEXT QUESTION
+// ================================
+function nextQuestion() {
+  index++;
+  if(index >= questions.length){
+    document.getElementById("quiz").innerHTML="<h3>End of Review</h3>";
+    document.getElementById("review").classList.add("hidden");
+    document.getElementById("nextBtn").classList.add("hidden");
+    return;
+  }
+  renderQuestion();
+}
+
+// ================================
+// JUMP TO SPECIFIC QUESTION
+// ================================
+function jumpToQuestion() {
+  const input = parseInt(document.getElementById("jumpInput").value);
+  if(isNaN(input) || input<1 || input>questions.length){
+    alert("Invalid question number");
+    return;
+  }
+  index = input-1;
+  renderQuestion();
+}
+
+// ================================
+// PROGRESS BAR
+// ================================
+function updateProgress(){
+  const bar = document.getElementById("progressBar");
+  const percent = Math.round(((index)/questions.length)*100);
+  bar.style.width = percent+"%";
+  bar.innerText = percent+"%";
+}
+</script>
+
+</body>
+</html>
